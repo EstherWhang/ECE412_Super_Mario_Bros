@@ -3,6 +3,7 @@
 !/data/transcriptions.txt
 /outputs/
 /archive/
+/presentation_images_old/
 
 #paths
 models/
