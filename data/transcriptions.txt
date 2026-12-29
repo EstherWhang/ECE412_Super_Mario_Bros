@@ -267,7 +267,6 @@ wavs/SMP-HMM.wav|Hmm...
 wavs/SMP-HOO.wav|Hoo!
 wavs/SMP-HOO-HOO.wav|Hoo hoo!
 wavs/SMP-I-DID-IT.wav|I did it!
-wavs/SMP-I-DID-IT.wav|I did it!
 wavs/SMP-MARIO-TIME.wav|Mario time!
 wavs/SMP-MARIO-YEAH.wav|Mario, yeah!
 wavs/SMP-OH.wav|Oh?
@@ -290,7 +289,6 @@ wavs/NSMBW_EH2.wav|Eh!
 wavs/NSMBW_HAH2.wav|Ha!
 wavs/NSMBW_HAHAA.wav|Ha ha!
 wavs/NSMBW_HEREWEGO.wav|Here we go!
-wavs/NSMBW_HEREWEGO.wav|Here we go again!
 wavs/NSMBW_HUH.wav|Huh?
 wavs/NSMBW_HUH2.wav|Huh?
 wavs/NSMBW_IDIDIT.wav|I did it!

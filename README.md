@@ -116,5 +116,8 @@ run with only your own clips.
 
 ## License
 
-The `talknet` folder contains code adapted from other projects, under their own licenses. See
+The code in this repo is under the [MIT License](LICENSE), except the `talknet` folder. That folder contains
+code adapted from other projects, under their own licenses. See
 [talknet/TALKNET.md](talknet/TALKNET.md#licenses).
+
+DiffWave is not included in this repo. It is made by LMNT and is under the Apache License 2.0.
