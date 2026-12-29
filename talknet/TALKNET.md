@@ -20,6 +20,8 @@ Jiyoon Pyo in 2022. The training settings are the same as in the notebook.
 
 All paths are set in `configure_paths.py`, relative to this folder, so you don't need to change them.
 
+Run the scripts from this folder, for example `python dataset_processing.py`.
+
 ## Steps
 
 | Step | Script | Makes |
@@ -43,13 +45,13 @@ for f in talknet/content/hifi-gan/wavs/*.npy; do cp "$f" "data/training/$(basena
 ```
 
 **Step 6.** Use step 8 of the notebook. It downloads about 1 GB of starting files. Save the result in
-`voice_sample/mario/HiFiGAN`.
+`voice_sample/mario/HiFiGAN`. Step 7 needs `g_00000000` and `config.json` from there.
 
 **Step 7.** `model_packing.py` keeps the trained models. To delete them after packaging and free about 2 GB, set
 `delete_checkpoints = True`.
 
-**Step 8.** Load the zip file in the TalkNet app as a custom model and convert each test clip. The app only
-gives you audio. To keep the spectrogram, add this line to `controllable_talknet.py`, just above
+**Step 8.** Load the zip file in the TalkNet app as a custom model and convert each clip from
+`data/test_dataset/wavs`. The app only gives you audio. To keep the spectrogram, add this line to `controllable_talknet.py`, just above
 `audio, audio_torch = voc.vocode(spect)`:
 
 ```python

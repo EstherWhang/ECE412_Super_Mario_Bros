@@ -4,9 +4,14 @@ A team project by Esther Whang, Jiyoon Pyo and Jinwook Lee.
 
 ## Installation
 
-Training needs an NVIDIA GPU and Python 3.9 to 3.13.
+You need an NVIDIA GPU and two separate Python environments:
 
-1. Get DiffWave at the fall 2022 version:
+- **DiffWave and the scripts in this folder:** Python 3.9 to 3.13. Follow the steps below.
+- **TalkNet:** Python 3.8. See [talknet/TALKNET.md](talknet/TALKNET.md).
+
+To set up DiffWave:
+
+1. Outside this repo, get DiffWave at the fall 2022 version:
 
    ```
    git clone https://github.com/lmnt-com/diffwave
@@ -21,7 +26,7 @@ Training needs an NVIDIA GPU and Python 3.9 to 3.13.
      spectrogram = np.load(spec_filename).squeeze()
      ```
 
-   - In `src/diffwave/params.py`, because DiffWave skips clips shorter than this many frames:
+   - In `src/diffwave/params.py`, because DiffWave skips clips shorter than this many frames (it was 62):
 
      ```python
      crop_mel_frames=32,
@@ -42,8 +47,8 @@ Training needs an NVIDIA GPU and Python 3.9 to 3.13.
 ## Running the pipeline
 
 A speech clip goes through two models. TalkNet turns it into a mel spectrogram in Mario's voice, and
-DiffWave turns that spectrogram into audio. Run every command from the main folder of this repo. On
-Windows, use Git Bash.
+DiffWave turns that spectrogram into audio. Run every command below from the main folder of this repo, in
+the DiffWave environment. On Windows, use Git Bash.
 
 ### 1. Add the audio
 
@@ -51,11 +56,12 @@ The clips are copyrighted, so they are not in this repo. Create these folders an
 
 | Folder | What goes in it |
 |---|---|
-| `data/training` | Clips of the target voice (mono WAV, 22,050 Hz), each with its spectrogram from TalkNet. `1.wav` needs `1.wav.spec.npy` next to it. |
+| `data/training` | Clips of the target voice, such as `1.wav` (mono WAV, 22,050 Hz). Step 3 adds their spectrograms. |
 | `data/test_dataset/wavs_before_sampling` | Speech clips to convert, at any sample rate. |
 | `data/test_dataset/wavs` | Leave empty. Step 2 fills it. |
 
-`data/transcriptions.txt` has the words spoken in each of the original training clips.
+`data/transcriptions.txt` has the words spoken in each of the original training clips, which TalkNet needs.
+For your own clips, replace it with a list in the same format: `wavs/1.wav|The words in the clip.`
 
 ### 2. Resample the test clips
 
@@ -85,6 +91,10 @@ The full run is 100,000 steps. Models are saved in `models/`, and everything pri
 `logs/`. If a run stops, the same command continues from the last saved model. If the GPU runs out of
 memory, lower `batch_size` in DiffWave's `params.py`.
 
+DiffWave keeps every model it saves, about 32 MB each time it goes through the clips. With 326 clips, the
+full run needs up to about 160 GB. You can delete older `weights-<step>.pt` files while it runs, but keep the
+newest one and `weights.pt`.
+
 ### 5. Turn a spectrogram into audio
 
 ```
@@ -103,3 +113,8 @@ python generate_plots.py
 
 This remakes the images in `presentation_images/`. It needs the original project's audio, so it won't
 run with only your own clips.
+
+## License
+
+The `talknet` folder contains code adapted from other projects, under their own licenses. See
+[talknet/TALKNET.md](talknet/TALKNET.md#licenses).
