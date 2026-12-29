@@ -67,7 +67,7 @@ This saves 22,050 Hz copies in `data/test_dataset/wavs`.
 
 ### 3. Make the spectrograms with TalkNet
 
-Follow [TALKNET.md](TALKNET.md). When you finish, you should have:
+Follow [talknet/TALKNET.md](talknet/TALKNET.md). When you finish, you should have:
 
 - a spectrogram next to every training clip, such as `data/training/1.wav.spec.npy`
 - a spectrogram for every test clip, such as `data/test_dataset/mario2.wav.spec.npy`

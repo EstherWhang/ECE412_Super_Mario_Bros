@@ -1,0 +1,11 @@
+# Data and models
+contents/
+content/
+voice_sample/
+*.nemo
+*.wav
+# Kept on disk only
+*.pptx
+*.swp
+output.out
+Makefile
