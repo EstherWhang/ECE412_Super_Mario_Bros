@@ -1,0 +1,16 @@
+# DiffWave and the scripts in this folder. For TalkNet, see talknet/TALKNET.md
+name: mario-diffwave
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch<2.9
+      - torchaudio<2.9
+      - tensorboard
+      - soundfile
+      - librosa
+      - matplotlib

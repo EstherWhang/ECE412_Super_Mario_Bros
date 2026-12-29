@@ -1,6 +1,12 @@
 # Super Mario Bros Voice Converter
 
-A team project by Esther Whang, Jiyoon Pyo and Jinwook Lee.
+A team project by Esther Whang, Jiyoon Pyo and Jinwook Lee for the Speech and Audio Processing Course at the Cooper Union (Fall 2022).
+
+We were inspired by online commentary around the Super Mario Brothers movie, which had generated some controversy for their casting of Chris Pratt over the original voice actor. The project utilizes TalkNet to generate the mel spectrograms and DiffWave as the vocoder.
+
+I revisited this repository as a part of a Claude-assisted cleanup of my past projects. The scripts are largely unedited, mainly removing filepaths and personal information. Claude also provided the setup instructions for TalkNet and Diffwave (README.MD and the TALKNET.MD). 
+
+Note that the full pipeline has not been checked after the edits -- there is a chance that aspects of this project relies on packages or models that are no longer supported (We had issue with the TalkNet setup even as early as 2022). This repository is intended more to serve as a reference and thus has minimal changes from the original implementation. I may return to this project later to use the pytorch implementation of DiffWave (https://github.com/philsyn/DiffWave-Vocoder) but for now this repository is for reference.
 
 ## Installation
 
@@ -32,17 +38,22 @@ To set up DiffWave:
      crop_mel_frames=32,
      ```
 
-3. On Windows only, install the GPU version of torch, because the default one can't use the GPU:
+3. From the main folder of this repo, create the conda environment and install DiffWave in it. Replace the
+   path with your DiffWave folder:
 
    ```
-   pip install "torch<2.9" "torchaudio<2.9" --index-url https://download.pytorch.org/whl/cu126
+   conda env create -f environment.yml
+   conda activate mario-diffwave
+   pip install -e path/to/diffwave
    ```
 
-4. Install DiffWave and the packages the scripts use. Newer torch versions don't work with DiffWave:
+**Without conda:** replace step 3 with these commands, run in the DiffWave folder. The first one is only for
+Windows, where the default torch can't use the GPU. Newer torch versions don't work with DiffWave.
 
-   ```
-   pip install -e . "torch<2.9" "torchaudio<2.9" tensorboard soundfile librosa matplotlib
-   ```
+```
+pip install "torch<2.9" "torchaudio<2.9" --index-url https://download.pytorch.org/whl/cu126
+pip install -e . "torch<2.9" "torchaudio<2.9" tensorboard soundfile librosa matplotlib
+```
 
 ## Running the pipeline
 
