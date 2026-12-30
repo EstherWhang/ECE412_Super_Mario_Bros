@@ -6,16 +6,16 @@ We were inspired by online commentary around the Super Mario Brothers movie, whi
 
 I revisited this repository as a part of a Claude-assisted cleanup of my past projects. The scripts are largely unedited, mainly removing filepaths and personal information. Claude also provided the setup instructions for TalkNet and Diffwave (README.MD and the TALKNET.MD). 
 
-Note that the full pipeline has not been checked after the edits -- there is a chance that aspects of this project relies on packages or models that are no longer supported (We had issue with the TalkNet setup even as early as 2022). This repository is intended more to serve as a reference and thus has minimal changes from the original implementation. I may return to this project later to use the pytorch implementation of DiffWave (https://github.com/philsyn/DiffWave-Vocoder) but for now this repository is for reference.
+Note that the full pipeline has not been checked after the edits -- there is a chance that aspects of this project rely on packages or models that are no longer supported (We had issues with the TalkNet setup even as early as 2022). This repository is intended more to serve as a reference and thus has minimal changes from the original implementation. I may return to this project later to use another PyTorch implementation of DiffWave (https://github.com/philsyn/DiffWave-Vocoder) but for now this repository is for reference.
 
 ## Installation
 
 You need an NVIDIA GPU and two separate Python environments:
 
 - **DiffWave and the scripts in this folder:** Python 3.9 to 3.13. Follow the steps below.
-- **TalkNet:** Python 3.8. See [talknet/TALKNET.md](talknet/TALKNET.md).
+- **TalkNet:** Python 3.8, on Linux (or WSL on Windows). See [talknet/TALKNET.md](talknet/TALKNET.md).
 
-To set up DiffWave:
+To set up DiffWave (this setup does not support RTX 50 cards):
 
 1. Outside this repo, get DiffWave at the fall 2022 version:
 
@@ -46,6 +46,8 @@ To set up DiffWave:
    conda activate mario-diffwave
    pip install -e path/to/diffwave
    ```
+
+   If a newer package breaks something, [tested-versions.yml](tested-versions.yml) lists the versions that worked.
 
 **Without conda:** replace step 3 with these commands, run in the DiffWave folder. The first one is only for
 Windows, where the default torch can't use the GPU. Newer torch versions don't work with DiffWave.

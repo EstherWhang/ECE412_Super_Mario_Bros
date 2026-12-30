@@ -19,6 +19,7 @@ Jiyoon Pyo in 2022. The training settings are the same as in the notebook.
 
   With this environment, steps 1 and 2 below were tested on Ubuntu 22.04 with 12 clips. Training was not
   tested. It uses PyTorch 1.8.1 from 2021, which may not work on newer GPUs, so try a short run first.
+  If a newer package breaks something, [tested-versions.yml](tested-versions.yml) lists the versions that worked.
 - Download the pretrained models with step 1 of the project's `TalkNet_Training_Offline.ipynb`. Put
   `talknet_durs.nemo`, `talknet_pitch.nemo` and `talknet_spect.nemo` in `conf/`.
 - Download [the project's version of HiFi-GAN](https://github.com/SortAnon/hifi-gan) into
@@ -60,7 +61,7 @@ for f in talknet/content/hifi-gan/wavs/*.npy; do cp "$f" "data/training/$(basena
 **Step 7.** `model_packing.py` keeps the trained models. To delete them after packaging and free about 2 GB, set
 `delete_checkpoints = True`.
 
-**Step 8.** Load the zip file in the TalkNet app as a custom model and convert each clip from
+**Step 8.** Get the app from [Controllable TalkNet](https://github.com/SortAnon/ControllableTalkNet). Load the zip file in it as a custom model and convert each clip from
 `data/test_dataset/wavs`. The app only gives you audio. To keep the spectrogram, add this line to `controllable_talknet.py`, just above
 `audio, audio_torch = voc.vocode(spect)`:
 
