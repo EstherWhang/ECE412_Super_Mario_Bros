@@ -7,8 +7,18 @@ Jiyoon Pyo in 2022. The training settings are the same as in the notebook.
 
 ## Setup
 
-- Use a separate Python 3.8 environment, not the DiffWave one. Follow the setup steps in the Controllable
-  TalkNet README. You also need an NVIDIA GPU and the `ffmpeg` program.
+- You need Linux, an NVIDIA GPU and a C++ compiler (`sudo apt install build-essential` on Ubuntu).
+- Create the TalkNet environment from this folder. It is separate from the DiffWave one. The last command
+  rebuilds two packages that otherwise fail with a numpy error:
+
+  ```
+  conda env create -f environment.yml
+  conda activate mario-talknet
+  pip install --force-reinstall --no-deps --no-cache-dir --no-build-isolation pesq==0.0.2 pysptk==0.1.18
+  ```
+
+  With this environment, steps 1 and 2 below were tested on Ubuntu 22.04 with 12 clips. Training was not
+  tested. It uses PyTorch 1.8.1 from 2021, which may not work on newer GPUs, so try a short run first.
 - Download the pretrained models with step 1 of the project's `TalkNet_Training_Offline.ipynb`. Put
   `talknet_durs.nemo`, `talknet_pitch.nemo` and `talknet_spect.nemo` in `conf/`.
 - Download [the project's version of HiFi-GAN](https://github.com/SortAnon/hifi-gan) into

@@ -1,0 +1,26 @@
+# TalkNet only. The versions come from the Controllable TalkNet project's own setup.
+name: mario-talknet
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.8
+  - pip
+  - ffmpeg
+  - git
+  - libsqlite<3.47  # newer versions can fail to load on Ubuntu 22.04
+  - pip:
+      - --find-links https://download.pytorch.org/whl/torch_stable.html
+      - -r https://raw.githubusercontent.com/SortAnon/ControllableTalkNet/a6f2b53442fb58925a652aae410fa048321d8359/requirements.txt
+      - pandas==1.1
+      - cachetools==4.2.4
+      - importlib-metadata==4.13.0
+      - PyYAML==5.4.1
+      - pydantic==1.9.2
+      - rich==12.0.1
+      - hmmlearn==0.2.5
+      - opencc==1.2.0  # newer versions need Python 3.9
+      - nltk==3.8.1  # newer versions renamed a data file TalkNet needs
+      - protobuf==3.20.3  # newer versions break TensorFlow 2.4
+      - cython<3  # builds pesq and pysptk, see TALKNET.md
+      - git+https://github.com/SortAnon/NeMo.git@ef81d2e2dfb9ea9ff09ab0d61edcd7bc91cebc91
